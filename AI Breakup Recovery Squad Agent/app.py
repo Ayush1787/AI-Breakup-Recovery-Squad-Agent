@@ -12,19 +12,13 @@ app.secret_key = "recovery-app-secret"
 UPLOAD_DIR = "uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
-# ------------------------------
-# Markdown renderer for Jinja2
-# ------------------------------
 @app.template_filter("markdown")
 def markdown_filter(text):
     if not text:
         return ""
     return markdown2.markdown(text, extras=["fenced-code-blocks", "tables", "strike", "underline"])
 
-
-# ------------------------------
 # Create Agents
-# ------------------------------
 def create_agents(api_key: str):
     model = Groq(id="llama-3.3-70b-versatile", api_key=api_key)
 
@@ -85,10 +79,7 @@ def create_agents(api_key: str):
 
     return therapist, closure, planner, honest_agent
 
-
-# ------------------------------
 # Flask Route
-# ------------------------------
 @app.route("/", methods=["GET", "POST"])
 def index():
     therapist_response = closure_response = planner_response = honest_response = None
@@ -100,11 +91,11 @@ def index():
         # Load Groq API key from environment only
         groq_key = os.getenv("GROQ_API_KEY")
         if not groq_key:
-            flash("❌ Please set the GROQ_API_KEY environment variable.", "error")
+            flash(" Please set the GROQ_API_KEY environment variable.", "error")
             return render_template("index.html")
 
         if not user_input and not files:
-            flash("⚠️ Please provide your story or upload images.", "error")
+            flash(" Please provide your story or upload images.", "error")
             return render_template("index.html")
 
         # Convert uploaded files to AgnoImage list
@@ -134,7 +125,7 @@ def index():
             ).content
 
         except Exception as e:
-            flash(f"❌ Something went wrong: {str(e)}", "error")
+            flash(f" Something went wrong: {str(e)}", "error")
 
     return render_template(
         "index.html",
