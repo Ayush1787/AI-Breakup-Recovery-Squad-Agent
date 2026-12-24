@@ -22,7 +22,8 @@ def markdown_filter(text):
 def create_agents(api_key: str):
     model = Groq(
     id="qwen/qwen3.8-27b",
-    api_key=api_key
+    api_key=api_key,
+    max_tokens = 200
 )
 
     therapist = Agent(
