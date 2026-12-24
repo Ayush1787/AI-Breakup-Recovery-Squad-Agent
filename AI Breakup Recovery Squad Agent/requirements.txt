@@ -1,2 +1,4 @@
 flask
 gunicorn
+agno[groq]
+markdown2
